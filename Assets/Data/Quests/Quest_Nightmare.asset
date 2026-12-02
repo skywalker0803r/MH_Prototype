@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3acdb3a431a238f46ae9b22293fc6593, type: 3}
+  m_Name: Quest_Nightmare
+  m_EditorClassIdentifier: MH.Runtime::MH.Data.HuntQuestSO
+  questName: "\u53E2\u6797\u7684\u5922\u9B58"
+  objective: "\u8A0E\u4F10\u5922\u9B58\u89D2\u9F8D"
+  timeLimitMinutes: 50
+  maxFaints: 3
+  faintDelay: 2.5
+  carryDuration: 1.5
+  retreatAtHealth:
+  - 0.6
+  - 0.3
+  resultInputDelay: 2

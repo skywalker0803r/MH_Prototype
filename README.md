@@ -15,6 +15,7 @@
   - 血量 60% / 30% 時逃跑換區域
 - **狩獵流程**：開場 → 限時 50 分 → 力盡運送回營地（3 次失敗）→ 討伐 → 結算 → 重新挑戰
 - **HUD**：體力 / 耐力條、剩餘時間、力盡次數、蓄力段數、部位破壞提示
+- **打擊感**：命中火花 / 血花、打擊音（依蓄力段數加重）、弱點金屬聲、刀光、蓄力升段音、咆哮衝擊波
 - **叢林地圖**：程式產生的地形、樹木、岩石、水池、光束與粒子
 
 ## 操作
@@ -58,7 +59,8 @@
 | **MH ▸ Animation ▸ 1–4** | 匯入 Mixamo 動畫、建立 Animator、換上角色模型（見 `MIXAMO_SETUP.md`） |
 | **MH ▸ Monster ▸ Spawn Dragon** | 生成龍（自動設定動畫、受擊判定、攻擊判定） |
 | **MH ▸ Monster ▸ Ground Monsters** | 修正怪物模型浮空 / 陷地 |
-| **MH ▸ Hunt ▸ Setup Hunt In Current Scene** | 建立狩獵流程與 HUD（營地、逃跑區域、任務設定） |
+| **MH ▸ Hunt ▸ Setup Hunt In Current Scene** | 建立狩獵流程與 HUD（營地、逃跑區域、任務設定），並一併設定打擊感 |
+| **MH ▸ Feedback ▸ Setup Hit Feedback** | 只重建打擊感（命中特效、音效、刀光） |
 | **MH ▸ Cleanup ▸ Remove Placeholder Primitives** | 移除原型期的方塊・圓球替身 |
 
 ## 專案結構
@@ -74,6 +76,7 @@ Assets/
 │  ├─ Input/       輸入讀取、輸入緩衝
 │  ├─ Monster/     怪物 AI、動畫、部位
 │  ├─ Player/      獵人狀態機、移動、耐力、動畫
+│  ├─ Feedback/    命中特效、音效、刀光
 │  ├─ Debug/       除錯面板、傷害數字
 │  └─ Editor/      一鍵設定工具（MH 選單）
 ├─ Data/           招式 / 武器 / 怪物 / 任務的數值資產
@@ -97,10 +100,11 @@ Assets/
 
 - 獵人模型與動畫：[Mixamo](https://www.mixamo.com/)
 - 龍：Unity Asset Store「Dragon for Boss Monster : HP」（付費素材，依 Asset Store 授權使用，請勿另外散布）
-- 叢林地圖、大劍：程式產生
+- 叢林地圖、大劍、音效：程式產生
 
 ## 接下來
 
-- [ ] 打擊感：命中特效、斬擊音效、咆哮特效
+- [x] 打擊感：命中特效、斬擊音效、咆哮特效（音效為程式合成的原型音效）
+- [ ] 替換成正式音效素材
 - [ ] 怪物逃跑改用 NavMesh 尋路
 - [ ] 更多武器與魔物

@@ -64,6 +64,8 @@ namespace MH.Combat
         bool _firstFrame;
 
         public bool IsTracing => _tracing;
+        /// <summary>劍根 → 劍尖的採樣點（刀光、特效用）。</summary>
+        public System.Collections.Generic.IReadOnlyList<Transform> TracePoints => tracePoints;
         public int HitCount => _hitList.Count;
 
         /// <summary>攻擊方：此武器打中了誰（傷害已成立）。</summary>

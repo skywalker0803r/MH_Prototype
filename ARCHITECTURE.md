@@ -847,3 +847,21 @@ OnHit?.Invoke(hitInfo)   // 特效、鏡頭震動、音效
 - HUD 文字暫用 legacy `UnityEngine.UI.Text` + 系統中文字型（微軟正黑體），因為專案尚未匯入 TextMeshPro Essentials；之後要換 TMP 只需改 `HuntHUD.Label()`。
 - 逃跑路線是直線跑向目的地；被樹木 / 岩石卡住 4 秒就在原地重新待機（之後可改用 NavMesh）。
 
+### Day 10（2026-12-03）— 打擊感
+
+| 已實作 | 檔案 |
+|---|---|
+| 命中：火花（拉伸粒子）、血花、閃光、打擊音（Lv2 以上或弱點 / 會心改重擊音），弱點 / 會心多一聲金屬響 | `Feedback/HitFeedback.cs` |
+| 獵人受擊特效與悶響；揮劍風切聲（判定開始時）；蓄力升段音（每段升小三度）+ 劍尖閃光 | `Feedback/HitFeedback.cs` |
+| 魔物咆哮：吼聲、預備結束時地面雙層衝擊波 + 鏡頭震動；部位破壞：大量碎片 + 碎裂聲 | `Feedback/HitFeedback.cs` |
+| 刀光：判定期間記錄劍根→劍尖，弧形插值成漸隱帶狀網格，顏色隨蓄力段數 | `Feedback/SwordTrail.cs`、`WeaponTracer.TracePoints` |
+| 原型音效（numpy 合成）與衝擊波貼圖 | `Audio/SFX/*.wav`、`Art/FX/FX_Ring.png` |
+| 一鍵設定（材質、[Feedback] 物件） | `Editor/Feedback/FeedbackSetup.cs`；**MH ▸ Hunt ▸ Setup Hunt** 也會執行 |
+
+**設計決定**
+
+- 表現層只聽 `CombatEvents.HitLanded` 與輪詢狀態（揮劍、蓄力、咆哮），不改任何遊戲邏輯；拿掉 `[Feedback]` 遊戲照常運作。
+- 粒子用 4 個常駐 ParticleSystem + `Emit(EmitParams)`，不每次 Instantiate。
+- 材質是資產並由場景引用，打包時 URP Particles 著色器不會被剝除。
+- 音效是替身：換正式素材時直接覆蓋 `Assets/Audio/SFX/` 下的同名檔案即可。
+
