@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c311e2ed796aef74d8a03d4ab21329b8, type: 3}
+  m_Name: PlayerAnimationSet
+  m_EditorClassIdentifier: MH.Runtime::MH.Data.PlayerAnimationSetSO
+  characterModel: {fileID: 919132149155446097, guid: 009b9a648d8ead743b5b54ff7645cdc6, type: 3}
+  idle: {fileID: -203655887218126122, guid: 374915d8f87801f468c91ebb5c76f464, type: 3}
+  walk: {fileID: 0}
+  jog: {fileID: -203655887218126122, guid: c717117e19552944bb24b2e7b795d328, type: 3}
+  sprint: {fileID: 0}
+  drawnIdle: {fileID: -203655887218126122, guid: 142040eee5c5d32419a2766585903d8c, type: 3}
+  drawnWalk: {fileID: 0}
+  draw: {fileID: -203655887218126122, guid: 6e0a9674f3637984abca3033a2989364, type: 3}
+  sheathe: {fileID: -203655887218126122, guid: d6a63567b946735428c564cdca1cb064, type: 3}
+  roll: {fileID: -203655887218126122, guid: 5ad965647e69f8a4cbdb225e4c65c8b6, type: 3}
+  exhausted: {fileID: 0}
+  hitFlinch: {fileID: -203655887218126122, guid: a6857354a887b9a4e94a1286c9b72034, type: 3}
+  hitKnockback: {fileID: 0}
+  hitKnockdown: {fileID: 0}
+  getUp: {fileID: 0}
+  attacks:
+  - action: {fileID: 11400000, guid: 0c52fb10b3cfd2744bfcb3fb3f7f46d5, type: 2}
+    clip: {fileID: -203655887218126122, guid: 0408c88b860796845ae7ca0cecece093, type: 3}
+    clipStart: 0.22264151
+    clipEnd: 0.6611111
+    chargeHold: 0.35
+  - action: {fileID: 11400000, guid: d036b42c3a395f946942e45532d7f26a, type: 2}
+    clip: {fileID: -203655887218126122, guid: 0408c88b860796845ae7ca0cecece093, type: 3}
+    clipStart: 0.5777778
+    clipEnd: 0.8666667
+    chargeHold: 0.64444447
+  - action: {fileID: 11400000, guid: cbd030f9d0f3314479016f62b3898129, type: 2}
+    clip: {fileID: -203655887218126122, guid: a6857354a887b9a4e94a1286c9b72034, type: 3}
+    clipStart: 0
+    clipEnd: 0.45
+    chargeHold: 0
+  - action: {fileID: 11400000, guid: a37c1eb182137d740bc34e6cdc1c91aa, type: 2}
+    clip: {fileID: -203655887218126122, guid: 0408c88b860796845ae7ca0cecece093, type: 3}
+    clipStart: 0.22264151
+    clipEnd: 0.6611111
+    chargeHold: 0.35
+  - action: {fileID: 11400000, guid: 9d680615bf2e8b941b8a58e9cb2f89ef, type: 2}
+    clip: {fileID: -203655887218126122, guid: 0408c88b860796845ae7ca0cecece093, type: 3}
+    clipStart: 0.12180294
+    clipEnd: 0.36666667
+    chargeHold: 0

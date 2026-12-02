@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd43378691c68d8478d208c720097698, type: 3}
+  m_Name: HitReactionConfig
+  m_EditorClassIdentifier: MH.Runtime::MH.Data.HitReactionConfigSO
+  flinch:
+    duration: 0.4
+    pushSpeed: 2.5
+    visualTilt: -14
+    visualDrop: 0
+    rollOutAfter: -1
+    invulnerableFrom: 0
+    invulnerableTo: 0
+  knockback:
+    duration: 0.9
+    pushSpeed: 7
+    visualTilt: -38
+    visualDrop: 0.1
+    rollOutAfter: 0.6
+    invulnerableFrom: 0
+    invulnerableTo: 0
+  knockdown:
+    duration: 1.9
+    pushSpeed: 6.5
+    visualTilt: -85
+    visualDrop: 0.55
+    rollOutAfter: 1.1
+    invulnerableFrom: 0.35
+    invulnerableTo: 1.6

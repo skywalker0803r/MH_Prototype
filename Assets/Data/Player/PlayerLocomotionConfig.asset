@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6761250fa344cad4da0b2f0a51041722, type: 3}
+  m_Name: PlayerLocomotionConfig
+  m_EditorClassIdentifier: MH.Runtime::MH.Data.PlayerLocomotionConfigSO
+  inputDeadzone: 0.1
+  walkThreshold: 0.55
+  walkSpeed: 1.8
+  jogSpeed: 4.2
+  sprintSpeed: 6.5
+  acceleration: 25
+  deceleration: 30
+  turnSpeed: 900
+  sprintTurnSpeed: 420
+  gravity: -25
+  groundedStickVelocity: -2
+  maxFallSpeed: -40

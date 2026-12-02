@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d83eb482d5eb4da49a264b9d3b082b84, type: 3}
+  m_Name: GS_WideSlash
+  m_EditorClassIdentifier: MH.Runtime::MH.Data.AttackActionSO
+  actionId: GS_WideSlash
+  animStateName: GS_WideSlash
+  crossFadeDuration: 0.08
+  animSpeed: 1
+  duration: 0.95
+  windupDuration: 0
+  rotationLockNormalized: 0.15
+  motionValue: 38
+  hitReaction: 1
+  damageType: 0
+  staminaCost: 0
+  isChargeable: 0
+  chargeLevels: []
+  overchargeGrace: 0.4
+  overchargeFallbackLevel: 2
+  overchargeRecoveryPenalty: 0.3
+  maxHoldTime: 3
+  canDodgeWhileCharging: 1
+  chargeTurnSpeed: 90
+  hitWindows:
+  - startNormalized: 0.22859588
+    endNormalized: 0.5689212
+    motionValueScale: 1
+  hyperArmorStart: 0
+  hyperArmorEnd: 0
+  hyperArmorDamageScale: 0.7
+  cancelWindows:
+  - startNormalized: 0.66892123
+    endNormalized: 1
+    allowed: 10
+  followUpOnAttack: {fileID: 11400000, guid: d036b42c3a395f946942e45532d7f26a, type: 2}
+  followUpOnSpecial: {fileID: 0}
+  followUpOnSpecialWhileCharging: {fileID: 0}
+  chainNextCharge: {fileID: 0}
+  usesChargeChain: 0
+  hitstopDuration: 0.06
+  hitstopTargetToo: 1
+  useRootMotion: 0
+  stepDistance: 0.6
+  stepStart: 0.05
+  stepEnd: 0.3
+  cameraShake: 0.1
+  placeholderSwing:
+    windupEuler: {x: 10, y: 110, z: 0}
+    endEuler: {x: 15, y: -85, z: 0}
+    swingStart: 0.18
+    swingEnd: 0.38

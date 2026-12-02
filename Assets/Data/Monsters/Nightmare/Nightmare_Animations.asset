@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 638f1df78878554499f5fc99e90e91b4, type: 3}
+  m_Name: Nightmare_Animations
+  m_EditorClassIdentifier: MH.Runtime::MH.Data.MonsterAnimationSetSO
+  idle: {fileID: 7400000, guid: e6a84557d6aca2f4daa1b608739267d9, type: 3}
+  walk: {fileID: 7400000, guid: 57b96fcfb13429847939b2e633026c89, type: 3}
+  run: {fileID: 7400000, guid: e225de8969f5f7348aa6e6a2c92c7859, type: 3}
+  flinch: {fileID: 7400000, guid: a640f611148020047b485abcfdbb49cf, type: 3}
+  down: {fileID: 7400000, guid: 5cfe5b96be26d60478f7a5749d947a62, type: 3}
+  die: {fileID: 7400000, guid: 4b1dcfc331de54549a94b650385f751e, type: 3}
+  attacks:
+  - attack: {fileID: 11400000, guid: 2eb03885d07d2404891abd6f24ccf85d, type: 2}
+    clip: {fileID: 7400000, guid: f882585276163954fbc547e18dea9d6b, type: 3}
+    hitStart: 0.5833333
+    hitEnd: 0.6944444
+    useRunDuringActive: 0
+  - attack: {fileID: 11400000, guid: 9a5b17f300c66bc4594a3e50c50723e2, type: 2}
+    clip: {fileID: 7400000, guid: a8d68f882ac2f2f48982204cc9c22f27, type: 3}
+    hitStart: 0.42222223
+    hitEnd: 0.57222223
+    useRunDuringActive: 0
+  - attack: {fileID: 11400000, guid: bf6132d386864e242ad4555d5bb6748f, type: 2}
+    clip: {fileID: 7400000, guid: 19a5a8dd9f6eaba49980048610a6e8e3, type: 3}
+    hitStart: 0.3611111
+    hitEnd: 0.49444443
+    useRunDuringActive: 1
+  - attack: {fileID: 11400000, guid: fc651e7c91fd2a7428c363f3c382f559, type: 2}
+    clip: {fileID: 7400000, guid: a8d68f882ac2f2f48982204cc9c22f27, type: 3}
+    hitStart: 0.42222223
+    hitEnd: 0.57222223
+    useRunDuringActive: 0
+  - attack: {fileID: 11400000, guid: 60ee4fd0abdad1c45a78bf3e5698e06c, type: 2}
+    clip: {fileID: 7400000, guid: 111c5f2baba40874c84636fdf0cf746e, type: 3}
+    hitStart: 0.41666666
+    hitEnd: 0.49444443
+    useRunDuringActive: 0
+  walkAnimSpeed: 3
+  runAnimSpeed: 7

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d45632061bd47424f974f50a846fa779, type: 3}
+  m_Name: RJ_Bite
+  m_EditorClassIdentifier: MH.Runtime::MH.Data.MonsterAttackSO
+  attackId: Bite
+  type: 0
+  minRange: 0
+  maxRange: 5.5
+  minAngle: 0
+  maxAngle: 35
+  weight: 3
+  cooldown: 2.5
+  onlyWhenEnraged: 0
+  windup: 0.65
+  active: 0.25
+  recover: 0.9
+  trackTargetDuringWindup: 1
+  trackTurnSpeed: 150
+  moveSpeed: 6
+  spinDegrees: 0
+  hitShape: 0
+  tracerName: Head
+  sphereOffset: {x: 0, y: 1.5, z: 0}
+  sphereRadius: 8
+  damage: 28
+  reaction: 2
+  hitstop: 0.08
+  cameraShake: 0.3
+  canBeFlinched: 1

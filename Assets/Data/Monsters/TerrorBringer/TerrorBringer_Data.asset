@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b67acb87834a37347b1fcf252ac433c5, type: 3}
+  m_Name: TerrorBringer_Data
+  m_EditorClassIdentifier: MH.Runtime::MH.Data.MonsterDataSO
+  displayName: "\u6050\u61FC\u98DB\u9F8D"
+  maxHealth: 3200
+  walkSpeed: 3
+  runSpeed: 7
+  runDistance: 10
+  stopDistance: 4.5
+  turnSpeed: 110
+  acceleration: 14
+  gravity: -25
+  detectRange: 18
+  loseRange: 45
+  decisionInterval: 0.35
+  pauseAfterAttack: {x: 0.3, y: 1.1}
+  attacks:
+  - {fileID: 11400000, guid: 5cda85adb201da146907d28af5ca0515, type: 2}
+  - {fileID: 11400000, guid: dc39216f96692614eb7067e5852bd618, type: 2}
+  - {fileID: 11400000, guid: a6589dce5204c80418be63f2ef91f658, type: 2}
+  - {fileID: 11400000, guid: 4c41a865accdf674cb0109fd43021d2c, type: 2}
+  roar: {fileID: 11400000, guid: 0c10b7b4eabbfd74d8316287bf35f651, type: 2}
+  enrageDamage: 650
+  enrageDuration: 40
+  enragedSpeedMultiplier: 1.25
+  enragedCooldownMultiplier: 0.6
+  enragedDamageMultiplier: 1.2
+  parts:
+  - partId: Head
+    flinchThreshold: 180
+    breakThreshold: 420
+    topple: 0
+    breakHideObject: 
+    breakName: "\u982D\u90E8"
+  - partId: Body
+    flinchThreshold: 360
+    breakThreshold: 0
+    topple: 0
+    breakHideObject: 
+    breakName: 
+  - partId: Tail
+    flinchThreshold: 220
+    breakThreshold: 380
+    topple: 0
+    breakHideObject: 
+    breakName: "\u5C3E\u5DF4"
+  - partId: Wing
+    flinchThreshold: 240
+    breakThreshold: 400
+    topple: 0
+    breakHideObject: 
+    breakName: "\u7FFC\u722A"
+  - partId: LegBack
+    flinchThreshold: 260
+    breakThreshold: 0
+    topple: 1
+    breakHideObject: 
+    breakName: 
+  thresholdGrowth: 1.3
+  flinchDuration: 1.1
+  downDuration: 4
+  respawnDelay: 8
