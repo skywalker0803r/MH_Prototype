@@ -99,6 +99,7 @@ namespace MH.Player
                 Clock = new LocalClock(),
                 Stamina = new StaminaSystem(staminaConfig),
                 Receiver = receiver,
+                Inventory = GetComponent<PlayerInventory>(),
                 Locomotion = locomotionConfig,
                 Dodge = dodgeConfig,
                 StaminaConfig = staminaConfig,
@@ -121,6 +122,7 @@ namespace MH.Player
             StateMachine.Register(new WideSlashState(Context, StateMachine));
             StateMachine.Register(new HitStaggerState(Context, StateMachine));
             StateMachine.Register(new ExhaustedState(Context, StateMachine));
+            StateMachine.Register(new UseItemState(Context, StateMachine));
 
             if (receiver != null)
             {
@@ -251,6 +253,7 @@ namespace MH.Player
             Context.IsInvulnerable = false;
             Context.IsWeaponDrawn = false;
             Context.PendingChargeChain = null;
+            Context.PendingItemUseTime = -99f;
             Context.Tracer?.EndTrace();
             if (Context.WeaponPose != null)
             {

@@ -19,6 +19,7 @@ namespace MH.Input
             CommandType.Special,
             CommandType.Attack,
             CommandType.Sheathe,
+            CommandType.UseItem,
         };
 
         readonly BufferedCommand[] _ring = new BufferedCommand[Capacity];

@@ -865,3 +865,23 @@ OnHit?.Invoke(hitInfo)   // 特效、鏡頭震動、音效
 - 材質是資產並由場景引用，打包時 URP Particles 著色器不會被剝除。
 - 音效是替身：換正式素材時直接覆蓋 `Assets/Audio/SFX/` 下的同名檔案即可。
 
+### Day 11（2026-12-03）— 道具：回復藥
+
+| 已實作 | 檔案 |
+|---|---|
+| 道具資料：回復量、分幾秒回完、使用時間、生效時間點、使用中移速、攜帶上限 | `Data/ItemSO.cs`（`Assets/Data/Items/Item_Potion`、`Item_MegaPotion`） |
+| 道具欄：數量、選擇、持續回復（HoT，多瓶疊加） | `Player/Items/PlayerInventory.cs` |
+| 喝藥狀態：只能慢走、不能攻擊 / 翻滾、可被打斷（生效前被打 = 白喝） | `Player/States/UseItemState.cs` |
+| 輸入：R / 十字↑ 使用（緩衝指令 `UseItem`）、Z・C / 滾輪 / 十字←→ 切換 | `Input/PlayerInputReader.cs`、`Input/CommandType.cs` |
+| 拔刀中按使用 → 自動收刀，收完立刻喝（1.5 秒內有效） | `DrawnLocomotionState`、`SheathedLocomotionState`、`PlayerContext.PendingItemUseTime` |
+| HUD：右下道具欄（圖示色塊、數量、前後道具、使用進度）、體力條淡綠色預覽即將回復的量、無法使用的原因 | `Hunt/HuntHUD.cs` |
+| 喝藥音效、回復音效與綠色光點 | `Feedback/HitFeedback.cs`、`Audio/SFX/SFX_Item_*.wav` |
+| 可選的喝藥動畫槽位（Mixamo「Drinking」） | `PlayerAnimationSetSO.drink`、`AnimatorControllerBuilder`、`AnimationSetAutoFill` |
+| 一鍵設定 | `Editor/Items/ItemSetup.cs`（**MH ▸ Items ▸ Setup Items**；**MH ▸ Hunt ▸ Setup Hunt** 也會執行） |
+
+**設計決定**
+
+- 道具在使用動作「開始」時就扣掉，`effectDelay` 後才生效（同原作的風險：在怪物面前喝藥會被打斷）。
+- 體力全滿時不能喝（避免誤按浪費）。
+- 切換道具不經過輸入緩衝（任何狀態都能切），使用則走緩衝，由移動狀態決定能否執行。
+

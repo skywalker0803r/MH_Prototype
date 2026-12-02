@@ -112,7 +112,7 @@ namespace MH.Player
                 $"<b>Buffer</b>  {ctx.Buffer.Describe()}\n" +
                 $"<b>Lock-On</b> {lockName}   <b>TimeScale</b> {Time.timeScale:F2}\n" +
                 "<color=#999999>WASD/左搖桿 移動 · Shift/RT 衝刺 · Space/A 翻滾\n" +
-                "左鍵/Y 攻擊(按住蓄力) · 右鍵/B 橫掃（蓄力中=鐵山靠）· E/X 拔/收刀\n" +
+                "左鍵/Y 攻擊(按住蓄力) · 右鍵/B 橫掃（蓄力中=鐵山靠）· E/X 拔/收刀 · R 道具（Z/C 切換）\n" +
                 "Q/LB 鎖定・回正 · Esc 游標 · F1 慢動作 · F2 除錯面板" + (_dummy != null ? " · F3 木樁反擊" : string.Empty) + "</color>";
 
             GUI.Box(new Rect(10, 10, 520, 205), text, _style);

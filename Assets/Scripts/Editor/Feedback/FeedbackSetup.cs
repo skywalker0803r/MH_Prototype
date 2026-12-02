@@ -72,6 +72,8 @@ namespace MH.EditorTools
             so.FindProperty("chargeLevel").objectReferenceValue = Clip("SFX_Charge_Level");
             so.FindProperty("partBreak").objectReferenceValue = Clip("SFX_Part_Break");
             so.FindProperty("monsterRoar").objectReferenceValue = Clip("SFX_Monster_Roar");
+            so.FindProperty("itemDrink").objectReferenceValue = Clip("SFX_Item_Drink");
+            so.FindProperty("itemHeal").objectReferenceValue = Clip("SFX_Item_Heal");
             so.ApplyModifiedPropertiesWithoutUndo();
 
             var trailGo = new GameObject("SwordTrail");

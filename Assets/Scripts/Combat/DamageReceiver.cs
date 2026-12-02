@@ -65,6 +65,13 @@ namespace MH.Combat
             return true;
         }
 
+        /// <summary>回復體力（不超過上限；已死亡無效）。</summary>
+        public void Heal(float amount)
+        {
+            if (IsDead || amount <= 0f) return;
+            Health = Mathf.Min(maxHealth, Health + amount);
+        }
+
         public void ResetHealth()
         {
             Health = maxHealth;

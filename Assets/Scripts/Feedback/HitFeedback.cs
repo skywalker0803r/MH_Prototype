@@ -36,6 +36,8 @@ namespace MH.Feedback
         [SerializeField] AudioClip chargeLevel;
         [SerializeField] AudioClip partBreak;
         [SerializeField] AudioClip monsterRoar;
+        [SerializeField] AudioClip itemDrink;
+        [SerializeField] AudioClip itemHeal;
         [Range(0f, 1f)] [SerializeField] float volume = 0.85f;
         [Min(2)] [SerializeField] int voices = 12;
 
@@ -47,7 +49,7 @@ namespace MH.Feedback
             new Color(1.00f, 0.25f, 0.12f),
         };
 
-        ParticleSystem _sparks, _blood, _flash, _ring;
+        ParticleSystem _sparks, _blood, _flash, _ring, _heal;
         AudioSource[] _sources;
         int _nextSource;
 
@@ -58,6 +60,8 @@ namespace MH.Feedback
         readonly Dictionary<GameObject, Vector3> _lastHitPoint = new();
         bool _wasTracing;
         int _lastChargeLevel;
+        bool _wasUsingItem;
+        PlayerInventory _inventory;
 
         void Awake()
         {
@@ -65,6 +69,7 @@ namespace MH.Feedback
             _blood = MakeSystem("Blood", bloodMaterial, 2.2f, ParticleSystemRenderMode.Billboard, false);
             _flash = MakeSystem("Flash", additiveMaterial, 0f, ParticleSystemRenderMode.Billboard, true);
             _ring = MakeSystem("Shockwave", ringMaterial, 0f, ParticleSystemRenderMode.HorizontalBillboard, true);
+            _heal = MakeSystem("Heal", additiveMaterial, -0.15f, ParticleSystemRenderMode.Billboard, false);
 
             _sources = new AudioSource[voices];
             for (int i = 0; i < voices; i++)
@@ -88,6 +93,8 @@ namespace MH.Feedback
         void Start()
         {
             _player = FindAnyObjectByType<PlayerController>();
+            if (_player != null && _player.TryGetComponent(out _inventory))
+                _inventory.OnItemEffect += HandleItemEffect;
             _rig = FindAnyObjectByType<ThirdPersonCameraRig>();
             _monsters = FindObjectsByType<MonsterController>(FindObjectsSortMode.None);
             foreach (var m in _monsters)
@@ -170,6 +177,31 @@ namespace MH.Feedback
                 EmitFlash(tip, 0.6f + level * 0.25f, ChargeColors[Mathf.Min(level, ChargeColors.Length - 1)]);
             }
             _lastChargeLevel = level;
+
+            // 開始使用道具：咕嘟咕嘟
+            bool usingItem = _player.StateMachine.CurrentId == PlayerStateId.UseItem;
+            if (usingItem && !_wasUsingItem) Play(itemDrink, _player.transform.position + Vector3.up * 1.5f, 0.6f, Random.Range(0.95f, 1.05f), 0.2f);
+            _wasUsingItem = usingItem;
+        }
+
+        void HandleItemEffect(ItemSO item)
+        {
+            if (_player == null) return;
+            Vector3 root = _player.transform.position;
+            Play(itemHeal, root + Vector3.up, 0.6f, 1f, 0.2f);
+            if (_heal == null) return;
+            var color = item != null ? item.iconColor : new Color(0.4f, 1f, 0.5f);
+            var ep = new ParticleSystem.EmitParams();
+            for (int i = 0; i < 28; i++)
+            {
+                Vector2 c = Random.insideUnitCircle * 0.6f;
+                ep.position = root + new Vector3(c.x, Random.Range(0.1f, 1.6f), c.y);
+                ep.velocity = new Vector3(0f, Random.Range(0.8f, 2.2f), 0f);
+                ep.startSize = Random.Range(0.06f, 0.14f);
+                ep.startLifetime = Random.Range(0.6f, 1.1f);
+                ep.startColor = Color.Lerp(color, Color.white, Random.Range(0f, 0.4f));
+                _heal.Emit(ep, 1);
+            }
         }
 
         void PollMonsters()

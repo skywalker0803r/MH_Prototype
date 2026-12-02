@@ -9,7 +9,7 @@ namespace MH.Player
     /// </summary>
     public class DrawnLocomotionState : PlayerState
     {
-        const CommandMask Allowed = CommandMask.Dodge | CommandMask.Attack | CommandMask.Special | CommandMask.Sheathe;
+        const CommandMask Allowed = CommandMask.Dodge | CommandMask.Attack | CommandMask.Special | CommandMask.Sheathe | CommandMask.UseItem;
 
         public DrawnLocomotionState(PlayerContext ctx, PlayerStateMachine machine) : base(ctx, machine) { }
 
@@ -50,6 +50,17 @@ namespace MH.Player
                 case CommandType.Special:
                     return RequestAttack(Ctx.Weapon.specialAttack);
                 case CommandType.Sheathe:
+                    Machine.ChangeState(PlayerStateId.Sheathe);
+                    return true;
+                case CommandType.UseItem:
+                    // 大劍拔刀時不能喝藥：自動收刀，收完再喝
+                    if (Ctx.Inventory == null) return false;
+                    if (!Ctx.Inventory.CanUseSelected(out string reason))
+                    {
+                        Ctx.Inventory.NotifyUseFailed(reason);
+                        return false;
+                    }
+                    Ctx.PendingItemUseTime = Time.time;
                     Machine.ChangeState(PlayerStateId.Sheathe);
                     return true;
             }

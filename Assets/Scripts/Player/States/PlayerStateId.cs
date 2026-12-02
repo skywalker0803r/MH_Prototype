@@ -11,5 +11,6 @@ namespace MH.Player
         WideSlash,
         HitStagger,
         Exhausted,
+        UseItem,
     }
 }

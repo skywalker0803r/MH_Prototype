@@ -26,6 +26,10 @@ namespace MH.Player
         public LocalClock Clock;
         public StaminaSystem Stamina;
         public DamageReceiver Receiver;    // 可為 null
+        public PlayerInventory Inventory;  // 可為 null（沒有道具欄）
+
+        /// <summary>拔刀中按使用道具 → 先收刀，收完立刻使用。記錄按下時間（過久就作廢）。</summary>
+        public float PendingItemUseTime = -99f;
 
         public PlayerLocomotionConfigSO Locomotion;
         public DodgeConfigSO Dodge;

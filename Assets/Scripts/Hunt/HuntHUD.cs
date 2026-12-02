@@ -57,6 +57,12 @@ namespace MH.Hunt
 
         UnityEngine.UI.Image _fade;
 
+        PlayerInventory _inventory;
+        UnityEngine.UI.Image _itemIcon, _itemUseFill;
+        RectTransform _itemUseBar, _hpPending;
+        UnityEngine.UI.Text _itemName, _itemCount, _itemPrevName, _itemNextName;
+        float _itemPunch;
+
         void Awake()
         {
             if (manager == null) manager = FindAnyObjectByType<HuntManager>();
@@ -69,10 +75,30 @@ namespace MH.Hunt
             if (manager != null) manager.OnNotice += ShowNotice;
         }
 
+        void Start()
+        {
+            if (manager != null && manager.Player != null && manager.Player.TryGetComponent(out _inventory))
+            {
+                _inventory.OnUseFailed += ShowNotice;
+                _inventory.OnChanged += PunchItem;
+            }
+        }
+
         void OnDisable()
         {
             if (manager != null) manager.OnNotice -= ShowNotice;
         }
+
+        void OnDestroy()
+        {
+            if (_inventory != null)
+            {
+                _inventory.OnUseFailed -= ShowNotice;
+                _inventory.OnChanged -= PunchItem;
+            }
+        }
+
+        void PunchItem() => _itemPunch = 1f;
 
         static Font LoadFont()
         {
@@ -100,6 +126,7 @@ namespace MH.Hunt
             _root = (RectTransform)canvasGo.transform;
 
             BuildVitals();
+            BuildItemSlot();
             BuildQuestPanel();
             BuildChargeMeter();
             BuildNotice();
@@ -119,6 +146,7 @@ namespace MH.Hunt
             var hpBack = MakeRect("HealthBar", panel, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), Vector2.zero, new Vector2(520f, 24f));
             Img(hpBack, BarBackColor);
             _hpTrail = Fill("Trail", hpBack, HpTrailColor);
+            _hpPending = Fill("PendingHeal", hpBack, new Color(0.6f, 1f, 0.6f, 0.45f));
             _hpFill = Fill("Fill", hpBack, HpColor);
 
             // 耐力
@@ -126,6 +154,32 @@ namespace MH.Hunt
             Img(stBack, BarBackColor);
             _staminaFill = Fill("Fill", stBack, StaminaColor);
             _staminaImage = _staminaFill.GetComponent<UnityEngine.UI.Image>();
+        }
+
+        void BuildItemSlot()
+        {
+            var panel = MakeRect("ItemSlot", _root, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-40f, 40f), new Vector2(360f, 132f));
+            Img(panel, PanelColor);
+
+            var icon = MakeRect("Icon", panel, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(16f, -16f), new Vector2(64f, 64f));
+            _itemIcon = Img(icon, Color.white);
+
+            _itemName = Label("Name", panel, 28, TextAnchor.MiddleLeft, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -14f), 36f);
+            _itemName.rectTransform.offsetMin = new Vector2(96f, _itemName.rectTransform.offsetMin.y);
+            _itemCount = Label("Count", panel, 30, TextAnchor.MiddleRight, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(-16f, -14f), 36f);
+            _itemPrevName = Label("Prev", panel, 18, TextAnchor.MiddleLeft, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -52f), 26f);
+            _itemPrevName.rectTransform.offsetMin = new Vector2(96f, _itemPrevName.rectTransform.offsetMin.y);
+            _itemPrevName.color = new Color(0.75f, 0.75f, 0.75f);
+            _itemNextName = Label("Next", panel, 18, TextAnchor.MiddleRight, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(-16f, -52f), 26f);
+            _itemNextName.color = new Color(0.75f, 0.75f, 0.75f);
+
+            var hint = Label("Hint", panel, 18, TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 22f), 26f);
+            hint.text = "R / 十字↑ 使用　　Z・C / 滾輪 / 十字←→ 切換";
+            hint.color = new Color(0.8f, 0.8f, 0.7f);
+
+            _itemUseBar = MakeRect("UseBar", panel, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 4f), new Vector2(-32f, 6f));
+            Img(_itemUseBar, BarBackColor);
+            _itemUseFill = Fill("Fill", _itemUseBar, new Color(0.5f, 1f, 0.55f)).GetComponent<UnityEngine.UI.Image>();
         }
 
         void BuildQuestPanel()
@@ -189,6 +243,7 @@ namespace MH.Hunt
             float dt = Time.unscaledDeltaTime;
 
             UpdateVitals(dt);
+            UpdateItems(dt);
             UpdateQuest();
             UpdateCharge(dt);
             UpdateBanner();
@@ -214,6 +269,11 @@ namespace MH.Hunt
             }
             SetFill(_hpTrail, _trail);
 
+            // 回復中：淡綠色預覽即將回復的量
+            float pending = _inventory != null && ctx.Receiver != null && ctx.Receiver.MaxHealth > 0f
+                ? _inventory.PendingHeal / ctx.Receiver.MaxHealth : 0f;
+            SetFill(_hpPending, Mathf.Clamp01(hp + pending));
+
             float st = ctx.Stamina != null ? ctx.Stamina.Normalized : 1f;
             SetFill(_staminaFill, st);
             bool exhausted = player.StateMachine != null && player.StateMachine.IsRunning
@@ -221,6 +281,48 @@ namespace MH.Hunt
             _staminaImage.color = exhausted
                 ? Color.Lerp(StaminaExhaustedColor, Color.white, Mathf.PingPong(Time.unscaledTime * 4f, 0.5f))
                 : StaminaColor;
+        }
+
+        void UpdateItems(float dt)
+        {
+            if (_inventory == null || _inventory.Slots.Count == 0)
+            {
+                _itemIcon.transform.parent.gameObject.SetActive(false);
+                return;
+            }
+
+            var slots = _inventory.Slots;
+            int idx = _inventory.SelectedIndex;
+            var slot = _inventory.Selected;
+            var item = slot != null ? slot.item : null;
+
+            _itemIcon.color = item != null ? (slot.count > 0 ? item.iconColor : item.iconColor * 0.35f) : Color.clear;
+            _itemName.text = item != null ? item.displayName : "—";
+            _itemCount.text = slot != null ? $"×{slot.count}" : string.Empty;
+            _itemCount.color = slot != null && slot.count <= 0 ? new Color(1f, 0.4f, 0.35f) : Color.white;
+
+            if (slots.Count > 1)
+            {
+                var prev = slots[(idx - 1 + slots.Count) % slots.Count];
+                var next = slots[(idx + 1) % slots.Count];
+                _itemPrevName.text = prev.item != null ? $"◀ {prev.item.displayName}" : string.Empty;
+                _itemNextName.text = next.item != null ? $"{next.item.displayName} ▶" : string.Empty;
+            }
+            else
+            {
+                _itemPrevName.text = string.Empty;
+                _itemNextName.text = string.Empty;
+            }
+
+            _itemPunch = Mathf.MoveTowards(_itemPunch, 0f, dt * 5f);
+            _itemIcon.rectTransform.localScale = Vector3.one * (1f + _itemPunch * 0.2f);
+
+            // 使用中的進度條
+            var player = manager.Player;
+            var use = player != null && player.StateMachine != null && player.StateMachine.IsRunning
+                ? player.StateMachine.Current as UseItemState : null;
+            _itemUseBar.gameObject.SetActive(use != null);
+            if (use != null) SetFill(_itemUseFill.rectTransform, use.Progress);
         }
 
         void UpdateQuest()

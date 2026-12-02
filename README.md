@@ -15,6 +15,7 @@
   - 血量 60% / 30% 時逃跑換區域
 - **狩獵流程**：開場 → 限時 50 分 → 力盡運送回營地（3 次失敗）→ 討伐 → 結算 → 重新挑戰
 - **HUD**：體力 / 耐力條、剩餘時間、力盡次數、蓄力段數、部位破壞提示
+- **道具**：回復藥（回復 40）、回復藥G（回復 80）各 10 個；喝藥時只能慢走、被打中會中斷
 - **打擊感**：命中火花 / 血花、打擊音（依蓄力段數加重）、弱點金屬聲、刀光、蓄力升段音、咆哮衝擊波
 - **叢林地圖**：程式產生的地形、樹木、岩石、水池、光束與粒子
 
@@ -30,6 +31,8 @@
 | 橫掃（蓄力中 = 鐵山靠） | 右鍵 | B |
 | 拔刀 / 收刀 | E | X |
 | 鎖定目標 / 鏡頭回正 | Q | LB |
+| 使用道具（拔刀時自動收刀） | R | 十字鍵 ↑ |
+| 切換道具 | Z / C、滑鼠滾輪 | 十字鍵 ← → |
 | 釋放 / 鎖定游標 | Esc | — |
 | 結算畫面重新開始 | Enter / Space | A |
 
@@ -59,8 +62,9 @@
 | **MH ▸ Animation ▸ 1–4** | 匯入 Mixamo 動畫、建立 Animator、換上角色模型（見 `MIXAMO_SETUP.md`） |
 | **MH ▸ Monster ▸ Spawn Dragon** | 生成龍（自動設定動畫、受擊判定、攻擊判定） |
 | **MH ▸ Monster ▸ Ground Monsters** | 修正怪物模型浮空 / 陷地 |
-| **MH ▸ Hunt ▸ Setup Hunt In Current Scene** | 建立狩獵流程與 HUD（營地、逃跑區域、任務設定），並一併設定打擊感 |
+| **MH ▸ Hunt ▸ Setup Hunt In Current Scene** | 建立狩獵流程與 HUD（營地、逃跑區域、任務設定），並一併設定道具與打擊感 |
 | **MH ▸ Feedback ▸ Setup Hit Feedback** | 只重建打擊感（命中特效、音效、刀光） |
+| **MH ▸ Items ▸ Setup Items** | 只重建道具（回復藥、道具欄） |
 | **MH ▸ Cleanup ▸ Remove Placeholder Primitives** | 移除原型期的方塊・圓球替身 |
 
 ## 專案結構
@@ -95,6 +99,7 @@ Assets/
 - 獵人（移動、翻滾、耐力、受擊）：`Assets/Data/Player/`
 - 怪物（血量、速度、招式、部位、憤怒）：`Assets/Data/Monsters/<怪物>/`
 - 任務（時限、力盡次數、逃跑時機）：`Assets/Data/Quests/`
+- 道具（回復量、使用時間、攜帶數）：`Assets/Data/Items/`
 
 ## 素材來源
 

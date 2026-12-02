@@ -100,6 +100,21 @@ namespace MH.Player
             return true;
         }
 
+        /// <summary>使用目前選擇的道具（只能在納刀時呼叫）。不能用時在 HUD 顯示原因並回傳 false。</summary>
+        protected bool TryUseItem()
+        {
+            var inv = Ctx.Inventory;
+            if (inv == null) return false;
+            if (!inv.CanUseSelected(out string reason))
+            {
+                inv.NotifyUseFailed(reason);
+                return false;
+            }
+            Machine.GetState<UseItemState>(PlayerStateId.UseItem).Prepare(inv.Selected.item);
+            Machine.ChangeState(PlayerStateId.UseItem);
+            return true;
+        }
+
         /// <summary>依目前拔刀/納刀回到對應的移動狀態。</summary>
         protected void ReturnToLocomotion()
         {

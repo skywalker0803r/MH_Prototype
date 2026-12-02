@@ -24649,6 +24649,8 @@ MonoBehaviour:
   chargeLevel: {fileID: 8300000, guid: de7d4cd92b40bfd4492a16f3621bb3dd, type: 3}
   partBreak: {fileID: 8300000, guid: ed3bdeb27a8c480468418bb551d628a6, type: 3}
   monsterRoar: {fileID: 8300000, guid: 76950ebba4b7ec74aa1473169eaa8b07, type: 3}
+  itemDrink: {fileID: 0}
+  itemHeal: {fileID: 0}
   volume: 0.85
   voices: 12
 --- !u!4 &1068212407
@@ -46762,6 +46764,7 @@ GameObject:
   - component: {fileID: 1942920048}
   - component: {fileID: 1942920047}
   - component: {fileID: 1942920046}
+  - component: {fileID: 1942920054}
   m_Layer: 0
   m_Name: Hunter
   m_TagString: Untagged
@@ -46914,6 +46917,24 @@ Transform:
   - {fileID: 1866578110}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1942920054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1942920045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7055bac23007a1840a0069857fbea093, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MH.Runtime::MH.Player.PlayerInventory
+  slots:
+  - item: {fileID: 11400000, guid: b89b628e760a26543a721228a3a68fc5, type: 2}
+    count: 10
+  - item: {fileID: 11400000, guid: d5912c24832c7c443b3dba4b517469c9, type: 2}
+    count: 10
+  selectedIndex: 0
 --- !u!1 &1954449983
 GameObject:
   m_ObjectHideFlags: 0

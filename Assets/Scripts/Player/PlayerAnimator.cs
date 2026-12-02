@@ -18,6 +18,7 @@ namespace MH.Player
         public const string HitKnockback = "Hit_Knockback";
         public const string HitKnockdown = "Hit_Knockdown";
         public const string GetUp = "Hit_GetUp";
+        public const string Drink = "Drink";
 
         public const string SpeedParam = "Speed";
         public const string ActionSpeedParam = "ActionSpeed";
@@ -95,6 +96,7 @@ namespace MH.Player
             Add(AnimStates.HitKnockback, set.hitKnockback);
             Add(AnimStates.HitKnockdown, set.hitKnockdown);
             Add(AnimStates.GetUp, set.getUp);
+            Add(AnimStates.Drink, set.drink);
             Add(AnimStates.LocoSheathed, set.idle != null ? set.idle : set.jog);
             Add(AnimStates.LocoDrawn, set.drawnIdle != null ? set.drawnIdle : set.drawnWalk);
 

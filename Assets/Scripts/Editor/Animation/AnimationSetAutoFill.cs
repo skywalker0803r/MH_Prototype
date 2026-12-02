@@ -56,6 +56,7 @@ namespace MH.EditorTools
             Fill(ref set.sprint, "Sprint", "sprint", "fast run", "run|fast");
             Fill(ref set.roll, "Roll", "roll", "dodg", "dive");
             Fill(ref set.exhausted, "Exhausted", "out of breath", "tired", "exhaust");
+            Fill(ref set.drink, "Drink", "drinking", "drink");
 
             Fill(ref set.hitKnockdown, "Hit Knockdown", "knocked down", "knockdown", "falling back", "fall|back");
             Fill(ref set.getUp, "Get Up", "getting up", "get up", "standing up", "stand up");

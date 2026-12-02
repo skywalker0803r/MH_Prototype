@@ -48,6 +48,14 @@ namespace MH.CameraSystem
         [SerializeField] float lockOnPitchBias = 8f;
         [Tooltip("鎖定追蹤靈敏度（越大越快轉向目標）")]
         [SerializeField] float lockOnTrackSharpness = 10f;
+        [Tooltip("鎖定中右搖桿 / 滑鼠可偏移鏡頭的最大角度（左右）")]
+        [SerializeField] float lockOnLookYawRange = 70f;
+        [Tooltip("鎖定中可偏移的最大角度（上下）")]
+        [SerializeField] float lockOnLookPitchRange = 25f;
+        [Tooltip("放開右搖桿多久後，鏡頭開始轉回目標（秒）")]
+        [SerializeField] float lockOnLookReturnDelay = 0.8f;
+        [Tooltip("轉回目標的速度（越大越快）")]
+        [SerializeField] float lockOnLookReturnSharpness = 3f;
 
         [Header("Reset")]
         [SerializeField] float resetSharpness = 14f;
@@ -73,6 +81,9 @@ namespace MH.CameraSystem
         float _shakeSeed;
 
         LockOnTarget _lockTarget;
+        float _lockYawOffset;
+        float _lockPitchOffset;
+        float _lockLookIdle;
         Transform _ignoreRoot;
         readonly RaycastHit[] _hits = new RaycastHit[16];
 
@@ -154,6 +165,7 @@ namespace MH.CameraSystem
 
             if (_lockTarget != null)
             {
+                UpdateLockLookOffset(input != null ? input.LookDelta : Vector2.zero, dt);
                 TrackLockTarget(dt);
             }
             else
@@ -283,6 +295,24 @@ namespace MH.CameraSystem
             if (invalid) SetLockTarget(null);
         }
 
+        /// <summary>鎖定中仍可用右搖桿 / 滑鼠暫時偏移鏡頭；放開一段時間後慢慢轉回目標。</summary>
+        void UpdateLockLookOffset(Vector2 look, float dt)
+        {
+            if (look.sqrMagnitude > 0.0001f)
+            {
+                _lockYawOffset = Mathf.Clamp(_lockYawOffset + look.x, -lockOnLookYawRange, lockOnLookYawRange);
+                _lockPitchOffset = Mathf.Clamp(_lockPitchOffset + (invertY ? look.y : -look.y), -lockOnLookPitchRange, lockOnLookPitchRange);
+                _lockLookIdle = 0f;
+                return;
+            }
+
+            _lockLookIdle += dt;
+            if (_lockLookIdle < lockOnLookReturnDelay) return;
+            float k = 1f - Mathf.Exp(-lockOnLookReturnSharpness * dt);
+            _lockYawOffset = Mathf.Lerp(_lockYawOffset, 0f, k);
+            _lockPitchOffset = Mathf.Lerp(_lockPitchOffset, 0f, k);
+        }
+
         void TrackLockTarget(float dt)
         {
             Vector3 toTarget = _lockTarget.LockPoint - _pivot;
@@ -291,6 +321,8 @@ namespace MH.CameraSystem
             float desiredYaw = Mathf.Atan2(toTarget.x, toTarget.z) * Mathf.Rad2Deg;
             float horizontal = new Vector2(toTarget.x, toTarget.z).magnitude;
             float desiredPitch = -Mathf.Atan2(toTarget.y, horizontal) * Mathf.Rad2Deg + lockOnPitchBias;
+            desiredYaw += _lockYawOffset;
+            desiredPitch += _lockPitchOffset;
 
             float k = 1f - Mathf.Exp(-lockOnTrackSharpness * dt);
             _yaw = Mathf.LerpAngle(_yaw, desiredYaw, k);
@@ -302,6 +334,9 @@ namespace MH.CameraSystem
             if (_lockTarget == newTarget) return;
             var old = _lockTarget;
             _lockTarget = newTarget;
+            _lockYawOffset = 0f;
+            _lockPitchOffset = 0f;
+            _lockLookIdle = 0f;
 
             if (newTarget != null)
                 Debug.Log($"<color=#ffa0c8>[Camera]</color> Lock-On → {newTarget.name}");

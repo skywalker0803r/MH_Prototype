@@ -41,6 +41,10 @@ namespace MH.Data
         [Tooltip("可選：倒地後起身（有的話 Knockdown 後段改播這個）")]
         public AnimationClip getUp;
 
+        [Header("道具")]
+        [Tooltip("可選：喝藥（Mixamo「Drinking」）。沒有的話喝藥時維持移動動畫。")]
+        public AnimationClip drink;
+
         [Header("攻擊")]
         public AttackAnimEntry[] attacks = Array.Empty<AttackAnimEntry>();
 

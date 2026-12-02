@@ -68,6 +68,7 @@ namespace MH.EditorTools
             AddAction(sm, AnimStates.HitKnockback, set.hitKnockback, created);
             AddAction(sm, AnimStates.HitKnockdown, set.hitKnockdown, created);
             AddAction(sm, AnimStates.GetUp, set.getUp, created);
+            AddAction(sm, AnimStates.Drink, set.drink, created);
 
             if (set.attacks != null)
             {

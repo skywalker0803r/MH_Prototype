@@ -10,6 +10,7 @@ namespace MH.Input
         Special = 2,
         Dodge = 3,
         Sheathe = 4,
+        UseItem = 5,
     }
 
     [Flags]
@@ -20,6 +21,7 @@ namespace MH.Input
         Special = 1 << (int)CommandType.Special,
         Dodge = 1 << (int)CommandType.Dodge,
         Sheathe = 1 << (int)CommandType.Sheathe,
+        UseItem = 1 << (int)CommandType.UseItem,
         All = ~0,
     }
 

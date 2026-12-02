@@ -18,6 +18,7 @@ namespace MH.EditorTools
     ///   - RetreatPoints：怪物逃跑的 3 個區域（自動挑選：在邊界內、離出生點遠、彼此分散、避開樹木岩石與水池）
     ///   - 任務資產 Assets/Data/Quests/Quest_&lt;怪物&gt;.asset（已存在就沿用，不覆蓋你調過的數值）
     ///   - 打擊感 [Feedback]（同 MH ▸ Feedback ▸ Setup Hit Feedback）
+    ///   - 道具：獵人的道具欄與回復藥（同 MH ▸ Items ▸ Setup Items）
     /// 可重複執行（會先刪掉舊的 [Hunt]）。區域位置可以直接在 Scene 拖曳調整（橘色圓圈）。
     /// </summary>
     public static class HuntSetup
@@ -88,6 +89,9 @@ namespace MH.EditorTools
             var hso = new SerializedObject(hud);
             hso.FindProperty("manager").objectReferenceValue = manager;
             hso.ApplyModifiedPropertiesWithoutUndo();
+
+            // 道具（回復藥）
+            ItemSetup.SetupOnPlayer();
 
             // 打擊感（特效、音效、刀光）
             FeedbackSetup.SetupInScene();

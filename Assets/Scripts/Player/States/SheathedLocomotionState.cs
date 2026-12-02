@@ -11,7 +11,8 @@ namespace MH.Player
     {
         public enum Mode { Idle, Walk, Jog, Sprint }
 
-        const CommandMask Allowed = CommandMask.Dodge | CommandMask.Attack | CommandMask.Sheathe;
+        const CommandMask Allowed = CommandMask.Dodge | CommandMask.Attack | CommandMask.Sheathe | CommandMask.UseItem;
+        const float PendingItemUseWindow = 1.5f;
 
         Mode _mode;
         bool _warnedNoWeapon;
@@ -30,6 +31,13 @@ namespace MH.Player
             _mode = Ctx.Motor.PlanarSpeed > 0.1f ? Mode.Jog : Mode.Idle;
             Ctx.WeaponPose?.BlendToSheathed();
             Ctx.Anim?.PlayLoop(AnimStates.LocoSheathed, 0.15f);
+
+            // 拔刀中按了使用道具 → 收刀完成後立刻使用
+            if (Time.time - Ctx.PendingItemUseTime <= PendingItemUseWindow)
+            {
+                Ctx.PendingItemUseTime = -99f;
+                TryUseItem();
+            }
         }
 
         protected override void OnTick(float dt)
@@ -109,6 +117,9 @@ namespace MH.Player
                     if (!Ctx.HasWeapon) { WarnNoWeapon(); return false; }
                     Machine.ChangeState(PlayerStateId.Unsheathe);
                     return true;
+
+                case CommandType.UseItem:
+                    return TryUseItem();
             }
             return false;
         }

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1c56bbe8c78dfe409bff85483e197fd, type: 3}
+  m_Name: Item_MegaPotion
+  m_EditorClassIdentifier: MH.Runtime::MH.Data.ItemSO
+  displayName: "\u56DE\u5FA9\u85E5G"
+  description: "\u56DE\u5FA9\u5927\u91CF\u9AD4\u529B\u3002"
+  iconColor: {r: 0.25, g: 0.95, b: 0.85, a: 1}
+  maxCarry: 10
+  healAmount: 80
+  healDuration: 2
+  useDuration: 1.9
+  effectDelay: 0.7
+  moveSpeed: 1.2

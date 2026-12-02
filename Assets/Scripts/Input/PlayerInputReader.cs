@@ -27,6 +27,7 @@ namespace MH.Input
 
         InputActionMap _map;
         InputAction _move, _lookPointer, _lookStick, _sprint, _attack, _special, _dodge, _sheathe, _cameraFocus;
+        InputAction _useItem, _itemPrev, _itemNext, _itemScroll;
 
         public Vector2 Move { get; private set; }
 
@@ -45,6 +46,9 @@ namespace MH.Input
         /// <summary>鏡頭聚焦鍵（Q / LB）：有目標則切換鎖定，無目標則鏡頭回正。</summary>
         public event Action OnCameraFocus;
 
+        /// <summary>切換道具：-1 = 上一個、+1 = 下一個（Z / C、滑鼠滾輪、十字鍵左右）。</summary>
+        public event Action<int> OnItemCycle;
+
         public bool IsCursorLocked => Cursor.lockState == CursorLockMode.Locked;
 
         void Awake()
@@ -60,6 +64,24 @@ namespace MH.Input
         void Start()
         {
             if (lockCursorOnStart) SetCursorLocked(true);
+            WarnUnsupportedGamepad();
+        }
+
+        /// <summary>
+        /// DirectInput 模式的手把（例如羅技 F310 背面開關在 D）會被辨識成一般搖桿，不是 Gamepad，右搖桿與多數按鍵都讀不到。
+        /// </summary>
+        static void WarnUnsupportedGamepad()
+        {
+            if (Gamepad.current != null) return;
+            foreach (var device in InputSystem.devices)
+            {
+                if (device is Joystick)
+                {
+                    Debug.LogWarning($"[Input] 偵測到 DirectInput 搖桿「{device.displayName}」，但沒有 XInput 手把。" +
+                                     "請改用 XInput 模式（羅技 F310：把背面開關切到 X），否則右搖桿與部分按鍵無法使用。");
+                    return;
+                }
+            }
         }
 
         void OnDisable()
@@ -117,6 +139,29 @@ namespace MH.Input
             _cameraFocus.AddBinding("<Keyboard>/q");
             _cameraFocus.AddBinding("<Gamepad>/leftShoulder"); // LB / L1
 
+            _useItem = _map.AddAction("UseItem", InputActionType.Button);
+            _useItem.AddBinding("<Keyboard>/r");
+            _useItem.AddBinding("<Gamepad>/dpad/up");
+
+            _itemPrev = _map.AddAction("ItemPrev", InputActionType.Button);
+            _itemPrev.AddBinding("<Keyboard>/z");
+            _itemPrev.AddBinding("<Gamepad>/dpad/left");
+
+            _itemNext = _map.AddAction("ItemNext", InputActionType.Button);
+            _itemNext.AddBinding("<Keyboard>/c");
+            _itemNext.AddBinding("<Gamepad>/dpad/right");
+
+            _itemScroll = _map.AddAction("ItemScroll", InputActionType.PassThrough, "<Mouse>/scroll/y", expectedControlLayout: "Axis");
+
+            _useItem.performed += _ => PushCommand(CommandType.UseItem);
+            _itemPrev.performed += _ => CycleItem(-1);
+            _itemNext.performed += _ => CycleItem(1);
+            _itemScroll.performed += ctx =>
+            {
+                float v = ctx.ReadValue<float>();
+                if (Mathf.Abs(v) > 0.01f) CycleItem(v > 0f ? -1 : 1);
+            };
+
             _attack.performed += OnAttackPerformed;
             _special.performed += _ => PushCommand(CommandType.Special);
             _dodge.performed += _ => PushCommand(CommandType.Dodge);
@@ -129,6 +174,12 @@ namespace MH.Input
             // 游標未鎖定時，滑鼠左鍵只用來「點回遊戲」，不當作攻擊
             if (!IsCursorLocked && ctx.control.device is Mouse) return;
             PushCommand(CommandType.Attack);
+        }
+
+        void CycleItem(int direction)
+        {
+            if (InputLocked) return;
+            OnItemCycle?.Invoke(direction);
         }
 
         void PushCommand(CommandType type)
